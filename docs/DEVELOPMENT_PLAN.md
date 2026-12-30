@@ -37,3 +37,15 @@ Build a privacy-first Android gallery cleanup assistant that helps people identi
 
 ## Initial device target
 Android phone with 128 GB total storage. The app should read device capacity at runtime rather than assume it is 128 GB.
+
+
+### Milestone 2B — People Finder & Organizer
+- [x] Define individual and multiple-person user flows
+- [x] Document privacy, biometric-data handling and approval safeguards
+- [x] Add first-pass Compose People Finder screen and UI models
+- [ ] Connect Android Photo Picker for one or more reference photos per person
+- [ ] Implement local face detection and evaluate an on-device face-embedding model
+- [ ] Implement local matching, confidence bands and manual correction
+- [ ] Build per-person match review and protected-photo exclusions
+- [ ] Implement user-approved person-specific album organization using MediaStore
+- [ ] Add unit/instrumentation tests and verify on real Android devices
