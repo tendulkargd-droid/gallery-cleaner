@@ -23,7 +23,24 @@ A privacy-first Android app for reviewing photos and videos that may be safe to 
 
 ## Development status
 
-Repository setup and initial development plan are in place. Implementation and device testing are in progress.
+The repository now contains an initial Android Studio project using Kotlin and Jetpack Compose.
+
+### Current app foundation
+- Gallery scan through MediaStore for accessible images and videos
+- Media list sorted by size, with manual selection
+- Android system confirmation before deletion (Android 11+)
+- People Finder reference-photo selection using Android Photo Picker
+- Dark dashboard and Clean / People navigation
+- Android 14 selected-photo permission support
+
+### Not implemented yet
+- Face detection and person identity matching
+- Persisted person profiles and reference-photo storage
+- Match review and person-specific album organization
+- Duplicate/similar-photo and blur detection
+- Release APK and physical-device verification
+
+Open the project in Android Studio and run the `app` configuration on an Android 11+ device. A GitHub Actions workflow also attempts a debug build on pushes and pull requests.
 
 See [the development plan](docs/DEVELOPMENT_PLAN.md).
 
