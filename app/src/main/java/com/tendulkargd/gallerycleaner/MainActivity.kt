@@ -101,13 +101,17 @@ private fun GalleryCleanerApp() {
     var nextPersonId by remember { mutableStateOf(1) }
 
     val permissions = remember {
-        if (Build.VERSION.SDK_INT >= 33) arrayOf(
+        if (Build.VERSION.SDK_INT >= 34) arrayOf(
+            Manifest.permission.READ_MEDIA_IMAGES,
+            Manifest.permission.READ_MEDIA_VIDEO,
+            Manifest.permission.READ_MEDIA_VISUAL_USER_SELECTED,
+        ) else if (Build.VERSION.SDK_INT >= 33) arrayOf(
             Manifest.permission.READ_MEDIA_IMAGES,
             Manifest.permission.READ_MEDIA_VIDEO,
         ) else arrayOf(Manifest.permission.READ_EXTERNAL_STORAGE)
     }
 
-    fun hasMediaPermission(): Boolean = permissions.all {
+    fun hasMediaPermission(): Boolean = permissions.any {
         ContextCompat.checkSelfPermission(context, it) == PackageManager.PERMISSION_GRANTED
     }
 
@@ -125,23 +129,27 @@ private fun GalleryCleanerApp() {
             MediaStore.Video.Media.EXTERNAL_CONTENT_URI to true,
         )
         for ((collection, isVideo) in collections) {
-            resolver.query(
-                collection, projection, null, null,
-                "${MediaStore.MediaColumns.DATE_ADDED} DESC"
-            )?.use { cursor ->
-                val idColumn = cursor.getColumnIndexOrThrow(MediaStore.MediaColumns._ID)
-                val nameColumn = cursor.getColumnIndexOrThrow(MediaStore.MediaColumns.DISPLAY_NAME)
-                val sizeColumn = cursor.getColumnIndexOrThrow(MediaStore.MediaColumns.SIZE)
-                while (cursor.moveToNext()) {
-                    val id = cursor.getLong(idColumn)
-                    val uri = ContentUris.withAppendedId(collection, id)
-                    found += MediaEntry(
-                        uri = uri,
-                        name = cursor.getString(nameColumn) ?: "Untitled media",
-                        sizeBytes = cursor.getLong(sizeColumn).coerceAtLeast(0),
-                        isVideo = isVideo,
-                    )
+            try {
+                resolver.query(
+                    collection, projection, null, null,
+                    "${MediaStore.MediaColumns.DATE_ADDED} DESC"
+                )?.use { cursor ->
+                    val idColumn = cursor.getColumnIndexOrThrow(MediaStore.MediaColumns._ID)
+                    val nameColumn = cursor.getColumnIndexOrThrow(MediaStore.MediaColumns.DISPLAY_NAME)
+                    val sizeColumn = cursor.getColumnIndexOrThrow(MediaStore.MediaColumns.SIZE)
+                    while (cursor.moveToNext()) {
+                        val id = cursor.getLong(idColumn)
+                        val uri = ContentUris.withAppendedId(collection, id)
+                        found += MediaEntry(
+                            uri = uri,
+                            name = cursor.getString(nameColumn) ?: "Untitled media",
+                            sizeBytes = cursor.getLong(sizeColumn).coerceAtLeast(0),
+                            isVideo = isVideo,
+                        )
+                    }
                 }
+            } catch (_: SecurityException) {
+                // Android 14+ may grant access only to user-selected media.
             }
         }
         media = found.sortedByDescending { it.sizeBytes }
