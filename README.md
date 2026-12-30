@@ -30,3 +30,14 @@ See [the development plan](docs/DEVELOPMENT_PLAN.md).
 ## Privacy
 
 Gallery Cleaner is intended to process the user's media on-device. Deletion must always require explicit user approval.
+
+
+## People Finder & Organizer
+
+People Finder supports individual and multi-person workflows: add reference photos, scan the accessible gallery for likely face matches, review results, and organize approved photos into person-specific albums.
+
+- [People Finder feature specification](docs/PEOPLE_FINDER_SPEC.md)
+- Initial Jetpack Compose screen and UI models are in `app/src/main/java/com/tendulkargd/gallerycleaner/people/`.
+- Face detection, on-device identity matching, persistence, MediaStore album operations and device testing are still planned; the UI is not a complete working feature yet.
+
+All matching is intended to remain on-device. Users must review matches and approve organization. Organization must not silently delete originals.
