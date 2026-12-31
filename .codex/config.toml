@@ -1,0 +1,6 @@
+# Project-scoped Codex multi-agent settings.
+# Loaded only after the user trusts this project in Codex.
+
+[agents]
+enabled = true
+max_concurrent_threads_per_session = 7
